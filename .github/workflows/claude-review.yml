@@ -35,3 +35,5 @@ jobs:
           claude_args: |
             --model opus
             --max-turns 15
+            --allowedTools "mcp__github_inline_comment__create_inline_comment"
+            --append-system-prompt "When reviewing a PR, post issue-specific feedback as inline comments on the relevant lines (with a suggestion block when the fix is short), and keep the tracking comment for the summary."
