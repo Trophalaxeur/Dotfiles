@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# Local secret store: one TPM2-sealed file per secret (systemd-creds --user).
+# Values are never printed except by `get`, meant to be piped into another command.
+set -euo pipefail
+
+store="${CREDS_STORE:-$HOME/.config/credstore}"
+
+usage() {
+  cat >&2 <<'EOF'
+usage: creds get <name>    decrypt to stdout
+       creds set <name>    seal from stdin (pipe) or a hidden prompt
+       creds list          list stored names
+EOF
+  exit 2
+}
+
+check_name() {
+  [[ ${1:-} =~ ^[a-z0-9][a-z0-9-]*$ ]] || { echo "creds: invalid name '${1:-}' (a-z, 0-9, -)" >&2; exit 2; }
+}
+
+case "${1:-}" in
+  get)
+    check_name "${2:-}"
+    exec systemd-creds --user decrypt --name="$2" "$store/$2.cred" -
+    ;;
+  set)
+    check_name "${2:-}"
+    umask 077
+    mkdir -p "$store"
+    if [[ -t 0 ]]; then
+      read -rs -p "$2: " value
+      echo >&2
+    else
+      value=$(cat)
+    fi
+    [[ -n $value ]] || { echo "creds: empty value, nothing stored" >&2; exit 1; }
+    # Write to a temp file first so a failed encryption never clobbers the previous value.
+    printf %s "$value" | systemd-creds --user encrypt --name="$2" - "$store/$2.cred.tmp"
+    mv "$store/$2.cred.tmp" "$store/$2.cred"
+    echo "creds: $2 sealed" >&2
+    ;;
+  list)
+    [[ -d $store ]] || exit 0
+    find "$store" -maxdepth 1 -name '*.cred' -printf '%f\n' | sed 's/\.cred$//' | sort
+    ;;
+  *)
+    usage
+    ;;
+esac
