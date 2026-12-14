@@ -2,9 +2,9 @@
 #setxkbmap -layout fr
 setxkbmap -model pc86,pc105 -layout gb,fr -variant extd,azerty -option grp:alt_shift_toggle
 
-# export SSH_ASKPASS=ssh-askpass
-eval $(ssh-agent -s)
-ssh-add
+# SSH agent: ssh-tpm-agent (systemd user socket), serves the TPM-bound key.
+# No passphrase, and the private key cannot be copied off the machine.
+export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-tpm-agent.sock"
 
 #xscreensaver -no-splash&
 
@@ -19,8 +19,8 @@ xrandr --auto
 export XDG_CURRENT_DESKTOP=awesome
 export DISPLAY=:0
 
-dbus-update-activation-environment --systemd DISPLAY XAUTHORITY XDG_CURRENT_DESKTOP
-systemctl --user import-environment DISPLAY XAUTHORITY XDG_CURRENT_DESKTOP
+dbus-update-activation-environment --systemd DISPLAY XAUTHORITY XDG_CURRENT_DESKTOP SSH_AUTH_SOCK
+systemctl --user import-environment DISPLAY XAUTHORITY XDG_CURRENT_DESKTOP SSH_AUTH_SOCK
 
 exec awesome
 
