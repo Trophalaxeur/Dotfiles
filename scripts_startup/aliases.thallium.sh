@@ -13,5 +13,11 @@ alias dcprod='docker-compose -f docker/docker-compose-app.yml --env-file docker/
 alias dccommon='docker-compose -f docker/docker-compose-common.yml --env-file docker/docker.env' 
 
 
-# VERCEL_BISMUTH_HOOK is a secret, defined in ~/.zshrc.local
-alias blog-publish='curl -s -X POST "$VERCEL_BISMUTH_HOOK" | jq .job.id'
+# Vercel deploy hook is a secret, TPM-sealed with `creds` (read on use only).
+# unalias: zsh expands an existing alias inside a function definition on re-source.
+unalias blog-publish 2>/dev/null
+blog-publish() {
+  local hook
+  hook=$(creds get bismuth-blog-vercel-deploy-hook) || return
+  curl -sf -X POST "$hook" | jq -e .job.id
+}

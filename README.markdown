@@ -30,6 +30,18 @@ ln -s ~/Project/Dotfiles/.zshrc        ~/.zshrc
 ln -s ~/Project/Dotfiles/scripts_startup ~/scripts_startup
 ```
 
+### Binaries (`~/.local/bin`, in `PATH`)
+
+```bash
+mkdir -p ~/.local/bin
+ln -s ~/Project/Dotfiles/bin/creds ~/.local/bin/creds
+```
+
+`creds` stores secrets TPM2-sealed with `systemd-creds --user` (one file per secret in
+`~/.config/credstore/`). On a new machine, re-enter each one from LastPass:
+`creds set <name>` (hidden prompt). Used by `blog-publish` and gallium-homelab's
+`scripts/vault-pass-client.sh`.
+
 ### XDG config (~/.config)
 
 ```bash
