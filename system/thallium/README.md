@@ -17,7 +17,6 @@ from their package default, or that no package owns, are kept here.
 | `etc/sudo.conf`, `usr/local/bin/sudo-askpass` | Graphical password prompt for `sudo -A`, showing the requesting command |
 | `etc/modprobe.d/nvidia-pm.conf`, `etc/udev/rules.d/80-nvidia-pm.rules` | dGPU runtime power management (RTD3): the GPU suspends when unused |
 | `etc/udev/rules.d/70-via-keychron.rules` | Keychron keyboard access for VIA (hidraw, logged-in user) |
-| `etc/udev/rules.d/99-hyprwhspr-uinput.rules` | `/dev/uinput` access for hyprwhspr text injection |
 | `var/etc/fwupd/fwupd.conf` | fwupd mutable config: no peer-to-peer metadata sharing |
 | `packages-repo.txt`, `packages-aur.txt` | Explicitly installed packages (`pacman -Qqen`, `pacman -Qqem`) |
 
@@ -55,23 +54,19 @@ The NVIDIA module option applies after a reboot.
 ```bash
 sudo systemctl enable --now nftables.service systemd-resolved.service avahi-daemon.service \
   reflector.timer paccache.timer fstrim.timer
-systemctl --user enable --now ssh-tpm-agent.socket hyprwhspr.service
+systemctl --user enable --now ssh-tpm-agent.socket
 ```
 
 `nftables.service` is a oneshot without `RemainAfterExit`: `inactive` after a successful load is
 expected, check the rules with `sudo nft list ruleset`.
 
-User units kept in the Dotfiles root (`.config/systemd/user/`): `awesome-session.target`, started
-and stopped by `.xinitrc` around awesome, and the `hyprwhspr.service.d/cpu-only.conf` drop-in.
-
 ## User and groups
 
 ```bash
-sudo usermod -aG wheel,tss,input,lp,audio,nordvpn flefevre
+sudo usermod -aG wheel,tss,lp,audio,nordvpn flefevre
 ```
 
-`tss` gives access to the TPM (SSH key, `creds`), `input` to `/dev/uinput`. Not `docker`: Docker
-runs rootless.
+`tss` gives access to the TPM (SSH key, `creds`). Not `docker`: Docker runs rootless.
 
 ## Rootless Docker
 

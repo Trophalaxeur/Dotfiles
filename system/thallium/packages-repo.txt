@@ -6,7 +6,6 @@ arch-audit
 autoconf
 automake
 awesome
-aws-cli
 base
 base-devel
 bind
@@ -17,8 +16,6 @@ bluez-utils
 colordiff
 cups
 d2
-dhclient
-dhcp
 dhcpcd
 docker
 docker-compose
@@ -58,11 +55,9 @@ nodejs-lts-krypton
 noto-fonts-emoji
 npm
 nss-mdns
-ntp
 nvidia-open
 nvidia-prime
 openbsd-netcat
-openfortivpn
 openssh
 parted
 patch
@@ -84,6 +79,7 @@ smartmontools
 ssh-tpm-agent
 steam
 sudo
+systemd-resolvconf
 terraform
 texinfo
 tree
@@ -96,6 +92,7 @@ wget
 which
 x11-ssh-askpass
 xbindkeys
+xclip
 xlockmore
 xorg-server
 xorg-xbacklight

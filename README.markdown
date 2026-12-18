@@ -46,20 +46,13 @@ ln -s ~/Project/Dotfiles/bin/creds ~/.local/bin/creds
 ### XDG config (~/.config)
 
 ```bash
-mkdir -p ~/.config/kitty ~/.config/awesome ~/.config/pacman ~/.config/systemd/user/hyprwhspr.service.d
+mkdir -p ~/.config/kitty ~/.config/awesome ~/.config/pacman
 ln -s ~/Project/Dotfiles/.config/kitty/kitty.conf     ~/.config/kitty/kitty.conf
 ln -s ~/Project/Dotfiles/.config/awesome/rc.lua        ~/.config/awesome/rc.lua
 ln -s ~/Project/Dotfiles/.config/pacman/makepkg.conf   ~/.config/pacman/makepkg.conf
-ln -s ~/Project/Dotfiles/.config/systemd/user/awesome-session.target \
-  ~/.config/systemd/user/awesome-session.target
-ln -s ~/Project/Dotfiles/.config/systemd/user/hyprwhspr.service.d/cpu-only.conf \
-  ~/.config/systemd/user/hyprwhspr.service.d/cpu-only.conf
-systemctl --user daemon-reload
 ```
 
-`makepkg.conf` disables `-debug` packages for AUR builds. `awesome-session.target` is started by
-`.xinitrc` so units `WantedBy=graphical-session.target` (hyprwhspr) follow the X session;
-`cpu-only.conf` hides the NVIDIA GPU from hyprwhspr so the dGPU can stay suspended.
+`makepkg.conf` disables `-debug` packages for AUR builds.
 
 ### System files
 
