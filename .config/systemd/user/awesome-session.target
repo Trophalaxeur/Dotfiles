@@ -1,0 +1,8 @@
+# Session target for AwesomeWM started by startx: ~/.xinitrc starts it before awesome and stops it
+# after, so units WantedBy=graphical-session.target (e.g. hyprwhspr) follow the X session.
+[Unit]
+Description=AwesomeWM X session
+Documentation=man:systemd.special(7)
+BindsTo=graphical-session.target
+Wants=graphical-session-pre.target
+After=graphical-session-pre.target
