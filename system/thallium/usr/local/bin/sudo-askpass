@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# sudo askpass helper, registered in /etc/sudo.conf ("Path askpass") and used by `sudo -A`.
+# sudo is the parent process: show its command line so the user knows what asks for root.
+cmd=$(tr '\0' ' ' < "/proc/$PPID/cmdline" 2>/dev/null)
+exec /usr/lib/ssh/x11-ssh-askpass "${cmd:-sudo}- password for ${USER}:"

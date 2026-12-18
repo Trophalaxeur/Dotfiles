@@ -22,6 +22,7 @@ ln -s ~/Project/Dotfiles/.xinitrc      ~/.xinitrc
 ln -s ~/Project/Dotfiles/.Xresources   ~/.Xresources
 ln -s ~/Project/Dotfiles/.xscreensaver ~/.xscreensaver
 ln -s ~/Project/Dotfiles/.zshrc        ~/.zshrc
+ln -s ~/Project/Dotfiles/.zprofile     ~/.zprofile
 ```
 
 ### Scripts
@@ -45,10 +46,18 @@ ln -s ~/Project/Dotfiles/bin/creds ~/.local/bin/creds
 ### XDG config (~/.config)
 
 ```bash
-mkdir -p ~/.config/kitty ~/.config/awesome
+mkdir -p ~/.config/kitty ~/.config/awesome ~/.config/pacman
 ln -s ~/Project/Dotfiles/.config/kitty/kitty.conf     ~/.config/kitty/kitty.conf
 ln -s ~/Project/Dotfiles/.config/awesome/rc.lua        ~/.config/awesome/rc.lua
+ln -s ~/Project/Dotfiles/.config/pacman/makepkg.conf   ~/.config/pacman/makepkg.conf
 ```
+
+`makepkg.conf` disables `-debug` packages for AUR builds.
+
+### System files
+
+System-wide configuration (`/etc`, firewall, sudo, udev, package lists) lives in
+[`system/thallium/`](system/thallium/README.md), with its restore steps.
 
 ### Vim plugins
 

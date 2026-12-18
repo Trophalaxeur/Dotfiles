@@ -1,0 +1,2 @@
+# Members of wheel may run any command (password policy: see the other drop-ins).
+%wheel ALL=(ALL:ALL) ALL
