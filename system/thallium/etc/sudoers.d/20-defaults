@@ -1,0 +1,4 @@
+# visudo always uses vim, whatever EDITOR says.
+Defaults editor=/usr/bin/vim, !env_editor
+# Humorous reply on a wrong password.
+Defaults insults

@@ -1,0 +1,10 @@
+claude-code
+docker-rootless-extras
+downgrade
+google-chrome
+hyprwhspr
+nordvpn-bin
+postman-bin
+slack-desktop
+visual-studio-code-bin
+yay

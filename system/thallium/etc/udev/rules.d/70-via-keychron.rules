@@ -1,0 +1,3 @@
+# VIA keyboard configurator: grant the active local session access to the Keychron raw HID interfaces.
+# Must sort before 73-seat-late.rules, which turns the uaccess tag into ACLs.
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="3434", TAG+="uaccess"
