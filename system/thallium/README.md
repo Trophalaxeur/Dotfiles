@@ -12,6 +12,7 @@ from their package default, or that no package owns, are kept here.
 | `etc/nftables.conf` | Input firewall: drop by default, DHCP, DHCPv6, mDNS from the LAN only |
 | `etc/systemd/resolved.conf.d/` | AdGuard (192.168.1.53) as the default resolver; resolved mDNS/LLMNR off (avahi does mDNS) |
 | `etc/systemd/journald.conf.d/size.conf` | Journal capped at 500 MB |
+| `etc/xdg/reflector/reflector.conf` | Weekly mirrorlist refresh: HTTPS mirrors in France and Germany |
 | `etc/sudoers.d/` | `wheel` may sudo with a password; vim as editor |
 | `etc/sudo.conf`, `usr/local/bin/sudo-askpass` | Graphical password prompt for `sudo -A`, showing the requesting command |
 | `etc/modprobe.d/nvidia-pm.conf`, `etc/udev/rules.d/80-nvidia-pm.rules` | dGPU runtime power management (RTD3): the GPU suspends when unused |
@@ -20,8 +21,9 @@ from their package default, or that no package owns, are kept here.
 | `var/etc/fwupd/fwupd.conf` | fwupd mutable config: no peer-to-peer metadata sharing |
 | `packages-repo.txt`, `packages-aur.txt` | Explicitly installed packages (`pacman -Qqen`, `pacman -Qqem`) |
 
-Files owned by a package (`pacman.conf`, `locale.gen`, `nsswitch.conf`, `sudo.conf`) may get a
-`.pacnew` on update: merge it with `pacdiff`, then copy the result back here.
+Files owned by a package (`pacman.conf`, `locale.gen`, `nsswitch.conf`, `nftables.conf`, `sudo.conf`,
+`reflector.conf`) may get a `.pacnew` on update: merge it with `pacdiff`, then copy the result back
+here.
 
 ## Restore
 
