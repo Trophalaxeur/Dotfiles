@@ -19,8 +19,6 @@ ln -s ~/Project/Dotfiles/.gitconfig    ~/.gitconfig
 ln -s ~/Project/Dotfiles/.vimrc        ~/.vimrc
 ln -s ~/Project/Dotfiles/.vim          ~/.vim
 ln -s ~/Project/Dotfiles/.xinitrc      ~/.xinitrc
-ln -s ~/Project/Dotfiles/.Xresources   ~/.Xresources
-ln -s ~/Project/Dotfiles/.xscreensaver ~/.xscreensaver
 ln -s ~/Project/Dotfiles/.zshrc        ~/.zshrc
 ln -s ~/Project/Dotfiles/.zprofile     ~/.zprofile
 ```
