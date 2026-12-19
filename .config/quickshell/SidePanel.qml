@@ -12,7 +12,7 @@ PanelWindow {
     readonly property PwNode sink: Pipewire.defaultAudioSink
     readonly property var adapter: Bluetooth.defaultAdapter
 
-    visible: State.panelOpen
+    visible: ShellState.panelOpen
     anchors {
         top: true
         right: true
@@ -123,7 +123,7 @@ PanelWindow {
         border.width: 1
         border.color: Theme.bgHighlight
         focus: true
-        Keys.onEscapePressed: State.panelOpen = false
+        Keys.onEscapePressed: ShellState.panelOpen = false
 
         Column {
             id: settings
@@ -157,14 +157,14 @@ PanelWindow {
                     IconButton {
                         text: Icons.lock
                         onClicked: {
-                            State.panelOpen = false;
+                            ShellState.panelOpen = false;
                             Quickshell.execDetached(["loginctl", "lock-session"]);
                         }
                     }
 
                     IconButton {
                         text: Icons.close
-                        onClicked: State.panelOpen = false
+                        onClicked: ShellState.panelOpen = false
                     }
                 }
             }
@@ -193,10 +193,10 @@ PanelWindow {
 
                 Toggle {
                     width: (parent.width - 16) / 3
-                    icon: State.dnd ? Icons.bellOff : Icons.bell
+                    icon: ShellState.dnd ? Icons.bellOff : Icons.bell
                     label: "Do not disturb"
-                    checked: State.dnd
-                    onToggled: State.dnd = !State.dnd
+                    checked: ShellState.dnd
+                    onToggled: ShellState.dnd = !ShellState.dnd
                 }
             }
 

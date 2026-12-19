@@ -35,7 +35,7 @@ ShellRoot {
         target: "bar"
 
         function toggle(): void {
-            State.barVisible = !State.barVisible;
+            ShellState.barVisible = !ShellState.barVisible;
         }
     }
 
@@ -43,7 +43,7 @@ ShellRoot {
         target: "panel"
 
         function toggle(): void {
-            State.panelOpen = !State.panelOpen;
+            ShellState.panelOpen = !ShellState.panelOpen;
         }
     }
 
@@ -51,7 +51,7 @@ ShellRoot {
         target: "dashboard"
 
         function toggle(): void {
-            State.dashboardOpen = !State.dashboardOpen;
+            ShellState.dashboardOpen = !ShellState.dashboardOpen;
         }
     }
 }

@@ -15,7 +15,7 @@ PanelWindow {
     readonly property PwNode sink: Pipewire.defaultAudioSink
     readonly property UPowerDevice battery: UPower.displayDevice
 
-    visible: State.barVisible
+    visible: ShellState.barVisible
     anchors {
         top: true
         left: true
@@ -120,21 +120,21 @@ PanelWindow {
             icon: Icons.cpu
             value: Math.round(SysInfo.cpu * 100) + "%"
             tint: Theme.red
-            onClicked: State.panelOpen = !State.panelOpen
+            onClicked: ShellState.panelOpen = !ShellState.panelOpen
         }
 
         Stat {
             icon: Icons.memory
             value: Math.round(SysInfo.mem * 100) + "%"
             tint: Theme.yellow
-            onClicked: State.panelOpen = !State.panelOpen
+            onClicked: ShellState.panelOpen = !ShellState.panelOpen
         }
 
         Stat {
             icon: Icons.thermometer
             value: Math.round(SysInfo.temp) + "°"
             tint: Theme.orange
-            onClicked: State.panelOpen = !State.panelOpen
+            onClicked: ShellState.panelOpen = !ShellState.panelOpen
         }
 
         Stat {
@@ -143,7 +143,7 @@ PanelWindow {
             icon: muted ? Icons.volumeOff : Icons.volume
             value: muted ? "" : Math.round((bar.sink?.audio?.volume ?? 0) * 100) + "%"
             tint: Theme.blue
-            onClicked: State.panelOpen = !State.panelOpen
+            onClicked: ShellState.panelOpen = !ShellState.panelOpen
             onScrolled: steps => {
                 if (bar.sink?.audio)
                     bar.sink.audio.volume = Math.max(0, Math.min(1, bar.sink.audio.volume + steps * 0.05));
@@ -153,7 +153,7 @@ PanelWindow {
         Stat {
             icon: SysInfo.ethernet ? Icons.ethernet : SysInfo.wifi < 0 ? Icons.wifiOff : Icons.wifiStrength(SysInfo.wifi)
             tint: Theme.green
-            onClicked: State.panelOpen = !State.panelOpen
+            onClicked: ShellState.panelOpen = !ShellState.panelOpen
         }
 
         Stat {
@@ -164,7 +164,7 @@ PanelWindow {
             icon: charging ? Icons.batteryCharging : Icons.battery
             value: Math.round(level * 100) + "%"
             tint: level < 0.15 && !charging ? Theme.red : Theme.cyan
-            onClicked: State.panelOpen = !State.panelOpen
+            onClicked: ShellState.panelOpen = !ShellState.panelOpen
         }
 
         Repeater {
@@ -204,7 +204,7 @@ PanelWindow {
 
             MouseArea {
                 anchors.fill: parent
-                onClicked: State.dashboardOpen = !State.dashboardOpen
+                onClicked: ShellState.dashboardOpen = !ShellState.dashboardOpen
             }
         }
     }

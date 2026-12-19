@@ -22,7 +22,7 @@ Singleton {
 
         onNotification: notification => {
             notification.tracked = true;
-            if (!State.dnd || notification.urgency === NotificationUrgency.Critical)
+            if (!ShellState.dnd || notification.urgency === NotificationUrgency.Critical)
                 root.popups = [notification, ...root.popups];
         }
     }

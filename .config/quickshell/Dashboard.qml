@@ -11,7 +11,7 @@ PanelWindow {
     readonly property var players: Mpris.players.values
     readonly property MprisPlayer player: players.find(p => p.isPlaying) ?? players[0] ?? null
 
-    visible: State.dashboardOpen
+    visible: ShellState.dashboardOpen
     anchors.top: true
     margins.top: Theme.gap
     exclusiveZone: 0
@@ -32,7 +32,7 @@ PanelWindow {
         border.width: 1
         border.color: Theme.bgHighlight
         focus: true
-        Keys.onEscapePressed: State.dashboardOpen = false
+        Keys.onEscapePressed: ShellState.dashboardOpen = false
 
         Row {
             anchors.fill: parent
