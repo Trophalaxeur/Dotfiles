@@ -63,12 +63,14 @@ PanelWindow {
         fragmentShader: Qt.resolvedUrl("wallpaper/circuit.frag.qsb")
     }
 
-    // At most 60 updates per second (the ultrawide runs at 120 Hz). The clock wraps every
-    // 9000 s, a multiple of the shader's 9 s cycle, so its float time stays precise.
+    // 30 updates per second: each update redraws the whole screen in Quickshell and Hyprland,
+    // and 60 cost about a fifth of a core. Pulse speed is time-based, so it does not change.
+    // The clock wraps every 9000 s, a multiple of the shader's 9 s cycle, so its float time
+    // stays precise.
     Timer {
         readonly property real start: Date.now()
 
-        interval: 16
+        interval: 33
         repeat: true
         running: wallpaper.animated
         onTriggered: pulses.time = ((Date.now() - start) / 1000) % 9000

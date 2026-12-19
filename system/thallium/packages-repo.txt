@@ -82,6 +82,7 @@ unzip
 v4l-utils
 vim
 vulkan-intel
+wdisplays
 wget
 wl-clipboard
 x11-ssh-askpass

@@ -14,15 +14,15 @@ local home = os.getenv("HOME")
 -- fuzzel password prompt for ssh-tpm-agent's TPM PIN (and anything using SSH_ASKPASS).
 -- The third argument also exports the variable to D-Bus and the systemd user manager.
 hl.env("SSH_ASKPASS", home .. "/.local/bin/wl-askpass", true)
--- Electron apps (VS Code, Slack) on native Wayland
-hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
+-- Electron apps (VS Code, Slack) on native Wayland; exported for Slack's XDG autostart unit
+hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto", true)
 
+-- The polkit agent and the XDG autostart entries (~/.config/autostart: Slack) are pulled in
+-- by hyprland-session.target, which Hyprland starts after these hooks:
+-- ~/.config/systemd/user/hyprland-session.target.d/session.conf
 hl.on("hyprland.start", function()
     -- SSH_AUTH_SOCK comes from ~/.zprofile (TTY login); user services need it too
     hl.exec_cmd("systemctl --user import-environment SSH_AUTH_SOCK")
     hl.exec_cmd("quickshell")  -- bar, notifications, side panel, dashboard, wallpaper
     hl.exec_cmd("hypridle")
-    hl.exec_cmd("systemctl --user start hyprpolkitagent.service")
-    -- XDG autostart entries (slack, gnome-keyring, at-spi), started by dex under awesome
-    hl.exec_cmd("systemctl --user start xdg-desktop-autostart.target")
 end)
