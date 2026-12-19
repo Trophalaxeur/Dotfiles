@@ -1,12 +1,5 @@
 -- Window rules. Dialogs float on their own in Hyprland, so the awesome dialog rule is not needed.
 
--- rc.lua: Firefox always opens on tag 1
-hl.window_rule({
-    name      = "firefox-on-workspace-1",
-    match     = { class = "^firefox$" },
-    workspace = "1",
-})
-
 -- rc.lua: GIMP image windows maximized. GIMP 3 runs natively on Wayland without the X11
 -- "gimp-image-window" role: match its image window title ("... – GIMP"), to check on TTY2.
 hl.window_rule({
