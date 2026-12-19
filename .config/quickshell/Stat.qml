@@ -9,6 +9,7 @@ Item {
     property color tint: Theme.fg
 
     signal clicked
+    signal rightClicked
     signal scrolled(int steps)
 
     anchors.verticalCenter: parent ? parent.verticalCenter : undefined
@@ -39,7 +40,8 @@ Item {
 
     MouseArea {
         anchors.fill: parent
-        onClicked: stat.clicked()
+        acceptedButtons: Qt.LeftButton | Qt.RightButton
+        onClicked: mouse => mouse.button === Qt.RightButton ? stat.rightClicked() : stat.clicked()
         onWheel: wheel => stat.scrolled(wheel.angleDelta.y > 0 ? 1 : -1)
     }
 }

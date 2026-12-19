@@ -4,9 +4,12 @@ import QtQuick
 Text {
     id: button
 
+    property color idleColor: Theme.fg
+    property color hoverColor: Theme.accent
+
     signal clicked
 
-    color: area.containsMouse ? Theme.accent : Theme.fg
+    color: area.containsMouse ? hoverColor : idleColor
     font.family: Theme.font
     font.pixelSize: 20
 

@@ -6,14 +6,29 @@ import Quickshell.Services.UPower
 import Quickshell.Widgets
 import QtQuick
 
-// Top floating bar in three islands: workspaces 1-9, active window title, system figures + clock.
-// A click on a figure opens the side panel, a click on the clock opens the dashboard.
+// Top floating bar in three islands: workspaces 1-9 and minimized windows, active window title
+// and buttons, system figures + clock. A click on a figure opens the side panel, a click on the
+// clock opens the dashboard.
 PanelWindow {
     id: bar
 
     readonly property HyprlandMonitor monitor: Hyprland.monitorFor(bar.screen)
     readonly property PwNode sink: Pipewire.defaultAudioSink
     readonly property UPowerDevice battery: UPower.displayDevice
+    // Minimize (Super+N or the title button) parks windows on this special workspace
+    readonly property var minimized: Hyprland.workspaces.values.find(w => w.name === "special:minimized")?.toplevels.values ?? []
+
+    // Hyprland runs a Lua config: dispatch takes a Lua dispatcher expression. Its argument table
+    // names the window by address, so a click acts on the window shown even if focus moved.
+    function windowArgs(toplevel: HyprlandToplevel, fields: string): string {
+        const address = toplevel?.address ?? "";
+        const target = address === "" ? "" : `window = "address:${address.startsWith("0x") ? address : "0x" + address}"`;
+        return "{ " + [fields, target].filter(s => s !== "").join(", ") + " }";
+    }
+
+    function dispatchOn(toplevel: HyprlandToplevel, dispatcher: string, fields: string): void {
+        Hyprland.dispatch(`hl.dsp.${dispatcher}(${windowArgs(toplevel, fields)})`);
+    }
 
     visible: ShellState.barVisible
     anchors {
@@ -76,10 +91,24 @@ PanelWindow {
 
                 MouseArea {
                     anchors.fill: parent
-                    // Hyprland runs a Lua config: dispatch takes a Lua dispatcher expression
                     onClicked: Hyprland.dispatch(`hl.dsp.focus({ workspace = ${workspace.number} })`)
                 }
             }
+        }
+
+        // Left click brings the last minimized window back to this screen's workspace,
+        // right click shows or hides all of them (like Super+Ctrl+N)
+        Stat {
+            visible: bar.minimized.length > 0
+            icon: Icons.trayArrowUp
+            value: String(bar.minimized.length)
+            tint: Theme.purple
+            onClicked: {
+                const ws = bar.monitor?.activeWorkspace?.id;
+                if (ws !== undefined)
+                    bar.dispatchOn(bar.minimized[bar.minimized.length - 1], "window.move", `workspace = ${ws}`);
+            }
+            onRightClicked: Hyprland.dispatch(`hl.dsp.workspace.toggle_special("minimized")`)
         }
     }
 
@@ -95,7 +124,7 @@ PanelWindow {
             top: parent.top
             bottom: parent.bottom
         }
-        visible: shown && title.text !== ""
+        visible: shown
 
         Text {
             id: title
@@ -106,6 +135,41 @@ PanelWindow {
             color: Theme.grey
             font.family: Theme.font
             font.pixelSize: Theme.fontSize
+        }
+
+        // Window buttons, in place of awesome's title bars (no title bars under Hyprland)
+        Row {
+            anchors.verticalCenter: parent.verticalCenter
+            spacing: 10
+
+            IconButton {
+                idleColor: Theme.grey
+                font.pixelSize: Theme.fontSize + 4
+                text: Icons.windowFloat
+                onClicked: bar.dispatchOn(titleIsland.window, "window.float", `action = "toggle"`)
+            }
+
+            IconButton {
+                idleColor: Theme.grey
+                font.pixelSize: Theme.fontSize + 4
+                text: Icons.windowMinimize
+                onClicked: bar.dispatchOn(titleIsland.window, "window.move", `workspace = "special:minimized", follow = false`)
+            }
+
+            IconButton {
+                idleColor: Theme.grey
+                font.pixelSize: Theme.fontSize + 4
+                text: Icons.windowMaximize
+                onClicked: bar.dispatchOn(titleIsland.window, "window.fullscreen", `mode = "maximized"`)
+            }
+
+            IconButton {
+                idleColor: Theme.grey
+                hoverColor: Theme.red
+                font.pixelSize: Theme.fontSize + 4
+                text: Icons.windowClose
+                onClicked: bar.dispatchOn(titleIsland.window, "window.close", "")
+            }
         }
     }
 

@@ -25,6 +25,11 @@ Singleton {
     readonly property string lock: String.fromCodePoint(0xF033E)
     readonly property string close: String.fromCodePoint(0xF0156)
     readonly property string clear: String.fromCodePoint(0xF05E9)
+    readonly property string windowFloat: String.fromCodePoint(0xF0E57) // picture_in_picture_bottom_right
+    readonly property string windowMinimize: String.fromCodePoint(0xF05B0)
+    readonly property string windowMaximize: String.fromCodePoint(0xF05AF)
+    readonly property string windowClose: String.fromCodePoint(0xF05AD)
+    readonly property string trayArrowUp: String.fromCodePoint(0xF011D)
 
     // Wi-Fi glyph for a link quality of 0..100
     function wifiStrength(quality: int): string {
