@@ -34,6 +34,8 @@ ln -s ~/Project/Dotfiles/scripts_startup ~/scripts_startup
 ```bash
 mkdir -p ~/.local/bin
 ln -s ~/Project/Dotfiles/bin/creds ~/.local/bin/creds
+ln -s ~/Project/Dotfiles/bin/wl-askpass ~/.local/bin/wl-askpass
+ln -s ~/Project/Dotfiles/bin/hypr-keys ~/.local/bin/hypr-keys
 ```
 
 `creds` stores secrets TPM2-sealed with `systemd-creds --user` (one file per secret in
@@ -51,6 +53,28 @@ ln -s ~/Project/Dotfiles/.config/pacman/makepkg.conf   ~/.config/pacman/makepkg.
 ```
 
 `makepkg.conf` disables `-debug` packages for AUR builds.
+
+### Hyprland session (Wayland)
+
+Whole directories are linked; create the links before the first `start-hyprland`, which
+otherwise writes a default `~/.config/hypr/hyprland.lua`.
+
+```bash
+ln -s ~/Project/Dotfiles/.config/hypr       ~/.config/hypr
+ln -s ~/Project/Dotfiles/.config/quickshell ~/.config/quickshell
+ln -s ~/Project/Dotfiles/.config/fuzzel     ~/.config/fuzzel
+```
+
+- `hypr/`: Hyprland Lua config (`hyprland.lua` loads the other modules), `hypridle.conf`,
+  `hyprlock.conf`. `hypr/theme.lua` holds the Cyberdream palette; the copies in
+  `quickshell/Theme.qml`, `fuzzel/fuzzel.ini` and `hypr/hyprlock.conf` must match it.
+- `quickshell/`: bar, notifications, quick settings panel, dashboard and wallpaper.
+- `quickshell/wallpaper/`: animated circuit board. `generate.py` draws `circuit.png` and the
+  trace data the shader `circuit.frag` reads; `circuit.frag.qsb` is its compiled form. The
+  pulses run only on an empty workspace and on AC power. To change the board, rerun the
+  generator, and after editing the shader rebuild the `.qsb` (commands in each file's header).
+- `bin/wl-askpass`: fuzzel password prompt, exported as `SSH_ASKPASS` by Hyprland.
+- `bin/hypr-keys`: searchable list of the key bindings (Super+S).
 
 ### System files
 

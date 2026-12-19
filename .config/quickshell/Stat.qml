@@ -1,0 +1,45 @@
+import QtQuick
+
+// Bar figure: icon and value in one colour (one colour per figure, as in the multicolor theme)
+Item {
+    id: stat
+
+    property string icon
+    property string value
+    property color tint: Theme.fg
+
+    signal clicked
+    signal scrolled(int steps)
+
+    anchors.verticalCenter: parent ? parent.verticalCenter : undefined
+    implicitWidth: row.implicitWidth
+    implicitHeight: row.implicitHeight
+
+    Row {
+        id: row
+        spacing: 6
+
+        Text {
+            anchors.verticalCenter: parent.verticalCenter
+            text: stat.icon
+            color: stat.tint
+            font.family: Theme.font
+            font.pixelSize: Theme.fontSize + 3
+        }
+
+        Text {
+            anchors.verticalCenter: parent.verticalCenter
+            visible: stat.value !== ""
+            text: stat.value
+            color: stat.tint
+            font.family: Theme.font
+            font.pixelSize: Theme.fontSize
+        }
+    }
+
+    MouseArea {
+        anchors.fill: parent
+        onClicked: stat.clicked()
+        onWheel: wheel => stat.scrolled(wheel.angleDelta.y > 0 ? 1 : -1)
+    }
+}

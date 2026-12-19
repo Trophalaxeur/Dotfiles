@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# SSH_ASKPASS for Wayland: fuzzel password prompt (ssh-tpm-agent TPM PIN, sudo -A through
+# /usr/local/bin/sudo-askpass). $1 is the caller's prompt text. Prints the typed secret on
+# stdout and exits non-zero when cancelled. fuzzel caches nothing in dmenu mode without --cache.
+# The "askpass" namespace is hidden from screen sharing by a layer rule in hypr/rules.lua.
+exec fuzzel --dmenu --password --namespace=askpass --width=60 \
+    --mesg="${1:-Password}" --prompt-only="🔒 "
