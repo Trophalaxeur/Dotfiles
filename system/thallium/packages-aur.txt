@@ -1,6 +1,5 @@
 claude-code
 docker-rootless-extras
-downgrade
 google-chrome
 nordvpn-bin
 postman-bin

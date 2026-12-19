@@ -1,13 +1,9 @@
-# Set keyboard layout FR
-#setxkbmap -layout fr
-setxkbmap -model pc86,pc105 -layout gb,fr -variant extd,azerty -option grp:alt_shift_toggle
+# Keyboard layout: /etc/X11/xorg.conf.d/00-keyboard.conf (set with localectl).
 
 # SSH agent: ssh-tpm-agent (systemd user socket), serves the TPM-bound key.
 # The private key cannot be copied off the machine; its PIN is asked once per agent start
 # (x11-ssh-askpass window), then cached by the agent.
 export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-tpm-agent.sock"
-
-#xscreensaver -no-splash&
 
 # Read resources file
 [[ -f ~/.Xresources ]] && xrdb -merge ~/.Xresources

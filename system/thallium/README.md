@@ -18,11 +18,13 @@ from their package default, or that no package owns, are kept here.
 | `etc/modprobe.d/nvidia-pm.conf`, `etc/udev/rules.d/80-nvidia-pm.rules` | dGPU runtime power management (RTD3): the GPU suspends when unused |
 | `etc/udev/rules.d/70-via-keychron.rules` | Keychron keyboard access for VIA (hidraw, logged-in user) |
 | `var/etc/fwupd/fwupd.conf` | fwupd mutable config: no peer-to-peer metadata sharing |
+| `etc/default/grub` | Package default + `GRUB_TIMEOUT=1` |
+| `etc/X11/xorg.conf.d/00-keyboard.conf` | Keyboard `gb` (extd) + `fr` (azerty), Alt+Shift toggles; written by `localectl`, applies to hot-plugged keyboards too |
 | `packages-repo.txt`, `packages-aur.txt` | Explicitly installed packages (`pacman -Qqen`, `pacman -Qqem`) |
 
 Files owned by a package (`pacman.conf`, `locale.gen`, `nsswitch.conf`, `nftables.conf`, `sudo.conf`,
-`reflector.conf`) may get a `.pacnew` on update: merge it with `pacdiff`, then copy the result back
-here.
+`reflector.conf`, `grub`) may get a `.pacnew` on update: merge it with `pacdiff`, then copy the result
+back here. Change the keyboard with `localectl --no-convert set-x11-keymap`, not by editing the file.
 
 ## Restore
 
@@ -45,6 +47,7 @@ done
 sudo visudo -c
 sudo locale-gen
 sudo udevadm control --reload
+sudo grub-mkconfig -o /boot/grub/grub.cfg
 ```
 
 The NVIDIA module option applies after a reboot.
@@ -54,6 +57,11 @@ The NVIDIA module option applies after a reboot.
 ```bash
 sudo systemctl enable --now nftables.service systemd-resolved.service avahi-daemon.service \
   power-profiles-daemon.service reflector.timer paccache.timer fstrim.timer
+# CUPS on demand: `disable cups.service` also disables socket and path (Also=), so re-enable them
+sudo systemctl disable cups.service
+sudo systemctl enable --now cups.socket cups.path
+# ssh-tpm-agent is the SSH agent: turn off the agent gcr enables for every user
+sudo systemctl --global disable gcr-ssh-agent.socket
 systemctl --user enable --now ssh-tpm-agent.socket
 ```
 

@@ -29,7 +29,3 @@
 ! LightGrey + White
 *color7:  #cccccc
 *color15: #ffffff
-
-
-
-xscreensaver.logFile:/var/log/xscreensaver.log
