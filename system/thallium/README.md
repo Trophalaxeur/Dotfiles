@@ -53,12 +53,22 @@ The NVIDIA module option applies after a reboot.
 
 ```bash
 sudo systemctl enable --now nftables.service systemd-resolved.service avahi-daemon.service \
-  reflector.timer paccache.timer fstrim.timer
+  power-profiles-daemon.service reflector.timer paccache.timer fstrim.timer
 systemctl --user enable --now ssh-tpm-agent.socket
 ```
 
 `nftables.service` is a oneshot without `RemainAfterExit`: `inactive` after a successful load is
 expected, check the rules with `sudo nft list ruleset`.
+
+## Battery and video
+
+```bash
+# Charge between 50 and 80 %: the laptop lives on the dock. Stored by the BIOS (dell-laptop tokens).
+echo 80 | sudo tee /sys/class/power_supply/BAT0/charge_control_end_threshold
+echo 50 | sudo tee /sys/class/power_supply/BAT0/charge_control_start_threshold
+echo Custom | sudo tee /sys/class/power_supply/BAT0/charge_types
+vainfo --display drm   # intel-media-driver (iHD): H.264, HEVC, VP8, VP9 decode; no AV1 on this iGPU
+```
 
 ## User and groups
 
