@@ -5,9 +5,6 @@
 # (x11-ssh-askpass window), then cached by the agent.
 export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-tpm-agent.sock"
 
-# Read resources file
-[[ -f ~/.Xresources ]] && xrdb -merge ~/.Xresources
-
 xrandr --auto
 
 #Inject graphical environment into systemd user services (for immich upload button)
