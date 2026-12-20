@@ -49,7 +49,16 @@ Item {
         hoverEnabled: true
         onPressed: tip.dismiss()
         onClicked: mouse => mouse.button === Qt.RightButton ? stat.rightClicked() : stat.clicked()
-        onWheel: wheel => stat.scrolled(wheel.angleDelta.y > 0 ? 1 : -1)
+        // Touchpads and high-resolution wheels send small deltas: one step per notch (120 units)
+        property int wheelDelta: 0
+        onWheel: wheel => {
+            wheelDelta += wheel.angleDelta.y;
+            const steps = Math.trunc(wheelDelta / 120);
+            if (steps !== 0) {
+                wheelDelta -= steps * 120;
+                stat.scrolled(steps);
+            }
+        }
     }
 
     Tooltip {

@@ -27,7 +27,8 @@ bind(mod .. " + S",      sh("hypr-keys"), "Key bindings help")
 bind(mod .. " + CTRL + R",  hl.dsp.reload_config(), "Reload the config")
 bind(mod .. " + SHIFT + Q", hl.dsp.exit(),          "Quit Hyprland")
 bind(alt .. " + CTRL + L",  sh("loginctl lock-session"), "Lock the screen (hyprlock through hypridle)")
-local screenshot = 'mkdir -p ~/Pictures/Screenshots && grim -g "$(slurp)" - | tee ~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png | wl-copy'
+-- Esc in slurp ends here: no empty file, clipboard untouched
+local screenshot = 'region=$(slurp) || exit; f=~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png; mkdir -p "${f%/*}" && grim -g "$region" "$f" && wl-copy < "$f"'
 bind("Print",      sh(screenshot), "Screenshot of a region (file + clipboard)")
 bind(alt .. " + P", sh(screenshot), "Screenshot of a region (file + clipboard)")
 

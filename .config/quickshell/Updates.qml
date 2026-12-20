@@ -36,6 +36,14 @@ Singleton {
         onTriggered: root.check()
     }
 
+    // The network may not be up yet (session start, resume): retry sooner after a failure
+    Timer {
+        interval: 5 * 60 * 1000
+        running: root.failed
+        repeat: true
+        onTriggered: root.check()
+    }
+
     Process {
         id: checker
         // Sections separated by "--- <name>". checkupdates exits with 2 when nothing is pending and

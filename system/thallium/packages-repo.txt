@@ -88,6 +88,7 @@ wl-clipboard
 x11-ssh-askpass
 xbindkeys
 xclip
+xdg-desktop-portal-gtk
 xdg-desktop-portal-hyprland
 xlockmore
 xorg-server

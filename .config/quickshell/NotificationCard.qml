@@ -60,6 +60,7 @@ Rectangle {
                     anchors.rightMargin: 8
                     elide: Text.ElideRight
                     text: card.notification?.summary ?? ""
+                    textFormat: Text.PlainText
                     color: Theme.fg
                     font.family: Theme.font
                     font.pixelSize: Theme.fontSize
@@ -79,6 +80,7 @@ Rectangle {
                 width: parent.width
                 visible: text !== ""
                 text: card.notification?.body ?? ""
+                textFormat: Text.PlainText
                 wrapMode: Text.Wrap
                 maximumLineCount: 4
                 elide: Text.ElideRight

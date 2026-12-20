@@ -16,13 +16,16 @@ local home = os.getenv("HOME")
 hl.env("SSH_ASKPASS", home .. "/.local/bin/wl-askpass", true)
 -- Electron apps (VS Code, Slack) on native Wayland; exported for Slack's XDG autostart unit
 hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto", true)
+-- ssh-tpm-agent socket, set by ~/.zprofile (TTY login); user services need it too
+local agent = os.getenv("SSH_AUTH_SOCK")
+if agent then
+    hl.env("SSH_AUTH_SOCK", agent, true)
+end
 
 -- The polkit agent and the XDG autostart entries (~/.config/autostart: Slack) are pulled in
 -- by hyprland-session.target, which Hyprland starts after these hooks:
 -- ~/.config/systemd/user/hyprland-session.target.d/session.conf
 hl.on("hyprland.start", function()
-    -- SSH_AUTH_SOCK comes from ~/.zprofile (TTY login); user services need it too
-    hl.exec_cmd("systemctl --user import-environment SSH_AUTH_SOCK")
     hl.exec_cmd("quickshell")  -- bar, notifications, side panel, dashboard, wallpaper
     hl.exec_cmd("hypridle")
 end)
