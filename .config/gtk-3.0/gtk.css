@@ -1,0 +1,80 @@
+/* Cyberdream colours over dark Adwaita, for GTK 3 apps (file choosers of Firefox and Chrome) */
+@define-color cd_bg #16181a;
+@define-color cd_bg_alt #1e2124;
+@define-color cd_line #3c4048;
+@define-color cd_fg #d8dde6;
+@define-color cd_grey #7b8496;
+@define-color cd_blue #5ea1ff;
+@define-color cd_cyan #5ef1ff;
+
+window.background, dialog.background {
+  background-color: @cd_bg;
+  color: @cd_fg;
+}
+
+headerbar, .titlebar {
+  background: @cd_bg_alt;
+  border-bottom: 1px solid alpha(@cd_blue, 0.5);
+  box-shadow: none;
+}
+
+placessidebar, placessidebar list, .sidebar, .sidebar list {
+  background-color: @cd_bg;
+  border-color: @cd_line;
+}
+
+.view, treeview.view, iconview, list {
+  background-color: @cd_bg;
+  color: @cd_fg;
+}
+
+treeview.view header button {
+  background: @cd_bg_alt;
+  color: @cd_grey;
+  border-color: @cd_line;
+}
+
+.view:selected, treeview.view:selected, iconview:selected, row:selected {
+  background-color: alpha(@cd_blue, 0.3);
+  color: #ffffff;
+}
+
+placessidebar row:selected {
+  box-shadow: inset 3px 0 @cd_cyan;
+}
+
+button {
+  background: @cd_bg_alt;
+  border-color: @cd_line;
+  color: @cd_fg;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+button:hover {
+  border-color: @cd_blue;
+  color: #ffffff;
+}
+
+button:checked {
+  background: alpha(@cd_blue, 0.25);
+  border-color: @cd_blue;
+}
+
+button.suggested-action {
+  background: @cd_blue;
+  border-color: @cd_blue;
+  color: @cd_bg;
+}
+
+entry {
+  background: @cd_bg_alt;
+  border-color: @cd_line;
+  color: @cd_fg;
+  box-shadow: none;
+}
+
+entry:focus {
+  border-color: @cd_cyan;
+  box-shadow: inset 0 0 0 1px @cd_cyan;
+}
