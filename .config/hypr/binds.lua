@@ -27,9 +27,9 @@ bind(mod .. " + S",      sh("hypr-keys"), "Key bindings help")
 bind(mod .. " + CTRL + R",  hl.dsp.reload_config(), "Reload the config")
 bind(mod .. " + SHIFT + Q", hl.dsp.exit(),          "Quit Hyprland")
 bind(alt .. " + CTRL + L",  sh("loginctl lock-session"), "Lock the screen (hyprlock through hypridle)")
-bind(alt .. " + P",
-    sh('mkdir -p ~/Pictures/Screenshots && grim -g "$(slurp)" - | tee ~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png | wl-copy'),
-    "Screenshot of a region (file + clipboard)")
+local screenshot = 'mkdir -p ~/Pictures/Screenshots && grim -g "$(slurp)" - | tee ~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png | wl-copy'
+bind("Print",      sh(screenshot), "Screenshot of a region (file + clipboard)")
+bind(alt .. " + P", sh(screenshot), "Screenshot of a region (file + clipboard)")
 
 -- Shell (Quickshell IPC targets, see quickshell/shell.qml)
 bind(mod .. " + B", sh("quickshell ipc call bar toggle"),       "Show or hide the bar")
