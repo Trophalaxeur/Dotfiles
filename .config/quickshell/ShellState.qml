@@ -7,4 +7,5 @@ Singleton {
     property bool panelOpen: false
     property bool dashboardOpen: false
     property bool dnd: false // do not disturb: only critical notifications pop up
+    property bool keepAwake: false // idle inhibitor on every bar: hypridle neither locks nor blanks
 }

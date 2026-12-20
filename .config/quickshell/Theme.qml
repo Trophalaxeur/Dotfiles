@@ -16,6 +16,7 @@ Singleton {
     readonly property color yellow: "#f1ff5e"
     readonly property color orange: "#ffbd5e"
     readonly property color purple: "#bd5eff"
+    readonly property color magenta: "#ff5ef1"
     readonly property color accent: blue
 
     readonly property string font: "JetBrainsMono Nerd Font"

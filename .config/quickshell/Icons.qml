@@ -6,6 +6,15 @@ Singleton {
     readonly property string cpu: String.fromCodePoint(0xF0EE0)
     readonly property string memory: String.fromCodePoint(0xF035B)
     readonly property string thermometer: String.fromCodePoint(0xF050F)
+    readonly property string gpu: String.fromCodePoint(0xF08AE)      // expansion-card
+    readonly property string harddisk: String.fromCodePoint(0xF02CA)
+    readonly property string archLinux: String.fromCodePoint(0xF303)  // nf-linux-archlinux
+    readonly property string keyboard: String.fromCodePoint(0xF030C)
+    readonly property string powerSaver: String.fromCodePoint(0xF032A)   // leaf
+    readonly property string balanced: String.fromCodePoint(0xF05D1)     // scale-balance
+    readonly property string performance: String.fromCodePoint(0xF04C5)  // speedometer
+    readonly property string coffee: String.fromCodePoint(0xF0176)
+    readonly property string coffeeOutline: String.fromCodePoint(0xF06CA)
     readonly property string volume: String.fromCodePoint(0xF057E)
     readonly property string volumeOff: String.fromCodePoint(0xF0581)
     readonly property string ethernet: String.fromCodePoint(0xF0200)

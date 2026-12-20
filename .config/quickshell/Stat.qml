@@ -7,6 +7,10 @@ Item {
     property string icon
     property string value
     property color tint: Theme.fg
+    property string tooltip // tooltip title, no tooltip when empty
+    property string details
+    property string hint
+    property Component tooltipBody: null
 
     signal clicked
     signal rightClicked
@@ -39,9 +43,23 @@ Item {
     }
 
     MouseArea {
+        id: area
         anchors.fill: parent
         acceptedButtons: Qt.LeftButton | Qt.RightButton
+        hoverEnabled: true
+        onPressed: tip.dismiss()
         onClicked: mouse => mouse.button === Qt.RightButton ? stat.rightClicked() : stat.clicked()
         onWheel: wheel => stat.scrolled(wheel.angleDelta.y > 0 ? 1 : -1)
+    }
+
+    Tooltip {
+        id: tip
+        target: stat
+        hovered: area.containsMouse
+        title: stat.tooltip
+        details: stat.details
+        hint: stat.hint
+        body: stat.tooltipBody
+        tint: stat.tint
     }
 }
