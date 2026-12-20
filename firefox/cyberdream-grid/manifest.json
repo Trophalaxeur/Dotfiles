@@ -1,0 +1,65 @@
+{
+  "manifest_version": 2,
+  "name": "Cyberdream Grid",
+  "version": "1.0",
+  "description": "Laser grid world in the Cyberdream palette (cyberdream.nvim, MIT): edge lasers, twinkling grid and a synthwave horizon at the foot of the vertical tab strip.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "cyberdream-grid@trophalaxeur"
+    }
+  },
+  "theme": {
+    "images": {
+      "theme_frame": "blank.png",
+      "additional_backgrounds": ["top-beam.png", "left-beam.png", "scene.png", "grid.png"]
+    },
+    "properties": {
+      "backgrounds_area": "window",
+      "additional_backgrounds_alignment": ["left top", "left top", "left bottom", "left top"],
+      "additional_backgrounds_tiling": ["repeat-x", "no-repeat", "no-repeat", "repeat"],
+      "color_scheme": "dark",
+      "content_color_scheme": "dark"
+    },
+    "colors": {
+      "frame": "#030306",
+      "frame_inactive": "#030306",
+      "tab_background_text": "#d2f6ff",
+      "tab_text": "#ffffff",
+      "tab_selected": "rgba(10, 12, 20, 0.88)",
+      "tab_line": "#5ef1ff",
+      "tab_loading": "#5ef1ff",
+      "tab_background_separator": "rgba(94, 241, 255, 0.25)",
+      "toolbar": "rgba(3, 3, 6, 0)",
+      "toolbar_text": "#d2f6ff",
+      "toolbar_top_separator": "transparent",
+      "toolbar_bottom_separator": "rgba(94, 241, 255, 0.8)",
+      "toolbar_vertical_separator": "rgba(94, 241, 255, 0.3)",
+      "icons": "#d2f6ff",
+      "icons_attention": "#ff5ef1",
+      "button_background_hover": "rgba(94, 241, 255, 0.15)",
+      "button_background_active": "rgba(189, 94, 255, 0.3)",
+      "bookmark_text": "#d2f6ff",
+      "toolbar_field": "rgba(8, 9, 14, 0.92)",
+      "toolbar_field_text": "#e8fbff",
+      "toolbar_field_border": "rgba(94, 241, 255, 0.45)",
+      "toolbar_field_focus": "#05060a",
+      "toolbar_field_text_focus": "#ffffff",
+      "toolbar_field_border_focus": "#5ef1ff",
+      "toolbar_field_highlight": "rgba(94, 241, 255, 0.3)",
+      "toolbar_field_highlight_text": "#ffffff",
+      "popup": "#08090e",
+      "popup_text": "#d2f6ff",
+      "popup_border": "rgba(94, 241, 255, 0.6)",
+      "popup_highlight": "rgba(94, 241, 255, 0.22)",
+      "popup_highlight_text": "#ffffff",
+      "sidebar": "#05060a",
+      "sidebar_text": "#d2f6ff",
+      "sidebar_border": "rgba(94, 241, 255, 0.8)",
+      "sidebar_highlight": "#5ea1ff",
+      "sidebar_highlight_text": "#030306",
+      "ntp_background": "#030306",
+      "ntp_card_background": "#0a0b12",
+      "ntp_text": "#d2f6ff"
+    }
+  }
+}
