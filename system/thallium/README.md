@@ -21,11 +21,14 @@ from their package default, or that no package owns, are kept here.
 | `etc/default/grub` | Package default + `GRUB_TIMEOUT=3` + `drm_kms_helper.poll=0` (no connector polling while the Intel GPU sleeps with the screens off: each poll woke it and failed on the phantom LSPCON of port D, a log error loop every ~25 s) |
 | `etc/pam.d/login`, `etc/pam.d/passwd` | Package default + `pam_gnome_keyring`: the TTY login unlocks the GNOME keyring (Slack, Chrome) and `passwd` keeps its password in step |
 | `etc/X11/xorg.conf.d/00-keyboard.conf` | Keyboard `gb` (extd) + `fr` (azerty), Alt+Shift toggles; written by `localectl`, applies to hot-plugged keyboards too |
+| `etc/vconsole.conf` | TTY keymap `uk` only (the console has no `extd` variant); no `KEYMAP_TOGGLE`: loadkeys loads the toggle map last, so `fr` would override `uk`. Written by `localectl --no-convert set-keymap uk`; run `mkinitcpio -P` after restoring (the `sd-vconsole` hook embeds it) |
 | `packages-repo.txt`, `packages-aur.txt` | Explicitly installed packages (`pacman -Qqen`, `pacman -Qqem`) |
 
 Files owned by a package (`pacman.conf`, `locale.gen`, `nsswitch.conf`, `nftables.conf`, `sudo.conf`,
 `reflector.conf`, `grub`, `pam.d/login`, `pam.d/passwd`) may get a `.pacnew` on update: merge it
-with `pacdiff`, then copy the result back here. Change the keyboard with `localectl --no-convert set-x11-keymap`, not by editing the file.
+with `pacdiff`, then copy the result back here. Change the keyboard with `localectl --no-convert set-x11-keymap` (graphical) or
+`localectl --no-convert set-keymap` (console), not by editing the files: both commands rewrite
+`vconsole.conf` and `00-keyboard.conf`, so copy both back here.
 
 ## Restore
 
@@ -49,6 +52,7 @@ sudo visudo -c
 sudo locale-gen
 sudo udevadm control --reload
 sudo grub-mkconfig -o /boot/grub/grub.cfg
+sudo mkinitcpio -P   # the sd-vconsole hook embeds vconsole.conf and its keymap in the initramfs
 ```
 
 The NVIDIA module option applies after a reboot.
