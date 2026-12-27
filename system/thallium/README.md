@@ -26,7 +26,9 @@ from their package default, or that no package owns, are kept here.
 
 Files owned by a package (`pacman.conf`, `locale.gen`, `nsswitch.conf`, `nftables.conf`, `sudo.conf`,
 `reflector.conf`, `grub`, `pam.d/login`, `pam.d/passwd`) may get a `.pacnew` on update: merge it
-with `pacdiff`, then copy the result back here. Change the keyboard with `localectl --no-convert set-x11-keymap`, not by editing the file.
+with `pacdiff`, then copy the result back here. Change the keyboard with `localectl --no-convert set-x11-keymap` (graphical) or
+`localectl --no-convert set-keymap` (console), not by editing the files: both commands rewrite
+`vconsole.conf` and `00-keyboard.conf`, so copy both back here.
 
 ## Restore
 
@@ -50,6 +52,7 @@ sudo visudo -c
 sudo locale-gen
 sudo udevadm control --reload
 sudo grub-mkconfig -o /boot/grub/grub.cfg
+sudo mkinitcpio -P   # the sd-vconsole hook embeds vconsole.conf and its keymap in the initramfs
 ```
 
 The NVIDIA module option applies after a reboot.
